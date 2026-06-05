@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Jacquarda Bastarda 9';
+  src: url('/fonts/JacquardaBastarda9-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Mrs Sheppards';
+  src: url('/fonts/MrsSheppards-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('/fonts/CourierPrime-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@layer base {
+  body {
+    @apply bg-paper-beige font-courier;
+  }
+}
+
+@layer components {
+  .tape-button {
+    @apply relative px-6 py-3 font-jacquarda text-lg transition-transform hover:scale-105 active:scale-95;
+    background-image: url('/images/textures/tape-button.png');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .vinyl-container {
+    @apply relative mx-auto;
+    width: 500px;
+    height: 500px;
+  }
+
+  .vinyl-spinning {
+    animation: spin 3s linear infinite;
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .step-indicator {
+    @apply flex items-center justify-center w-10 h-10 rounded-full border-2 font-jacquarda;
+  }
+
+  .step-indicator.active {
+    @apply bg-vinyl-yellow border-yellow-600 text-gray-900;
+  }
+
+  .step-indicator.inactive {
+    @apply bg-white border-gray-300 text-gray-400;
+  }
+
+  .step-indicator.completed {
+    @apply bg-green-500 border-green-600 text-white;
+  }
+}
+
+/* Made with Bob */
